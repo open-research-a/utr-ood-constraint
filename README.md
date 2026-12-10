@@ -86,3 +86,24 @@ Out of scope, and absent here: the conceptual figure, the PDF typesetting, and
 the correlation between structural accessibility and OOD score in §3.5 of the
 paper, which needs the raw embeddings rather than the per-individual tables.
 Everything the figures and the reported numbers depend on is included.
+
+## Citation
+
+If you use this repository, please cite:
+
+> Yamaguchi, R., Mori, C., and Inoue, S. (2026). Distribution-Constrained
+> Optimization for Reliable ML-Guided 5′UTR Sequence Design. *bioRxiv*
+> 2026.08.03.742388. <https://doi.org/10.64898/2026.08.03.742388>
+
+```bibtex
+@article{Yamaguchi2026utrood,
+  author    = {Yamaguchi, Ryohei and Mori, Chinatsu and Inoue, Sota},
+  title     = {Distribution-Constrained Optimization for Reliable ML-Guided 5'UTR Sequence Design},
+  journal   = {bioRxiv},
+  year      = {2026},
+  doi       = {10.64898/2026.08.03.742388},
+  elocation-id = {2026.08.03.742388},
+  publisher = {Cold Spring Harbor Laboratory},
+  url       = {https://www.biorxiv.org/content/early/2026/08/07/2026.08.03.742388}
+}
+```
