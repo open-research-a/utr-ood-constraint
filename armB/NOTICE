@@ -1,0 +1,65 @@
+arm B checkpoint -- GPL-3.0
+===========================
+
+Copyright (C) 2026 AGC Inc.
+
+This directory is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.  It is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.  See the GNU General Public License (LICENSE in this
+directory) for more details.
+
+The rest of the repository is licensed under Apache-2.0 (see ../LICENSE).
+
+Why this directory is separate
+------------------------------
+
+checkpoints/best.pt (sha256
+ea29a6d4e7a5b4f890ca4fac6a3f59c99b6c7cef8c1ac1ae784bb986ff6494c1) is an MRL
+predictor trained from public data only.  Its encoder was warm-started from
+UTR-LM's released pretraining weights:
+
+    ESM2SISS_FS4.22_fiveSpeciesCao_6layers_16heads_128embedsize_4096batchToks
+    _lr1e-05_supervisedweight1.0_structureweight1.0_MLMLossMin_epoch115.pkl
+    sha256 1aaddcf323e92c8785eef0afafa19d30b7f7422d057a9fa6eb7a14c89275fb91
+
+    from https://github.com/a96123155/UTR-LM
+    (Model/Pretrained/, GPL-3.0)
+
+    Chu, Y. et al. A 5' UTR language model for decoding untranslated regions of
+    mRNA and function predictions. Nature Machine Intelligence (2024).
+
+Because the trained weights here descend from that GPL-3.0 artifact, they are
+distributed under GPL-3.0 as a separate work.  The code in this repository is
+our own and stays under Apache-2.0: it loads the weights as data at run time and
+does not incorporate them.
+
+Contents
+--------
+
+  LICENSE                 GPL-3.0 text
+  checkpoints/best.pt     the arm B checkpoint (selected by validation R^2)
+  config.resolved.toml    the fully resolved training configuration it came from
+  paper_train_armB.toml   the training configuration as written
+  metrics.csv             per-epoch training and validation metrics
+
+config.resolved.toml, and the copy of it stored inside best.pt, record the local
+path the warm-start file had at training time.  Both are left as they were
+written rather than edited after the fact; the file at that path is byte-identical
+to the release in the official UTR-LM repository, which scripts/fetch/utrlm_weights.sh
+downloads.
+
+Corresponding source
+--------------------
+
+The training code is in ../src/utrinsight_clean/ (Apache-2.0); reproduce the
+checkpoint with
+
+    utrinsight-clean prepare-mrl-data --config armB/paper_train_armB.toml
+    utrinsight-clean split-mrl-data   --config armB/paper_train_armB.toml
+    utrinsight-clean train-mrl        --config armB/paper_train_armB.toml
+
+Nothing in this directory derives from the UTR-Insight repository
+(github.com/pansaichao/UTR_Insight), whose weights are not redistributed here.

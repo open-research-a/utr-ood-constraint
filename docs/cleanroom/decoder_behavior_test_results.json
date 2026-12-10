@@ -1,0 +1,56 @@
+[
+  {
+    "test_name": "zero_non_final_blocks_eval",
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "tolerance_1e_6_pass": true,
+    "tolerance_1e_5_pass": true,
+    "interpretation": "consistent with final-block-only"
+  },
+  {
+    "test_name": "zero_final_block_eval",
+    "max_abs_diff": 0.03336682915687561,
+    "mean_abs_diff": 0.025118611752986908,
+    "tolerance_1e_6_pass": false,
+    "tolerance_1e_5_pass": false,
+    "interpretation": "final block IS connected to prediction"
+  },
+  {
+    "test_name": "gradient_flow",
+    "blocks": [
+      {
+        "block_index": 0,
+        "has_any_grad": false,
+        "grad_norm_sum": 0.0,
+        "num_params_with_grad": 0,
+        "num_params_total": 22
+      },
+      {
+        "block_index": 1,
+        "has_any_grad": false,
+        "grad_norm_sum": 0.0,
+        "num_params_with_grad": 0,
+        "num_params_total": 22
+      },
+      {
+        "block_index": 2,
+        "has_any_grad": true,
+        "grad_norm_sum": 10.005101917486172,
+        "num_params_with_grad": 22,
+        "num_params_total": 22
+      }
+    ]
+  },
+  {
+    "test_name": "automatic_classification",
+    "nonfinal_perturbation_max_diff": 0.0,
+    "nonfinal_no_change_within_tolerance": true,
+    "final_perturbation_max_diff": 0.03336682915687561,
+    "final_changes_output": true,
+    "nonfinal_blocks_no_grad": true,
+    "all_blocks_have_grad": false,
+    "strict_tolerance": 1e-06,
+    "relaxed_tolerance": 1e-05,
+    "classification": "public_compatible_final_block_only"
+  }
+]

@@ -1,0 +1,131 @@
+# Encoder weight mapping: UTR-LM checkpoint_key -> utrinsight_clean encoder_key.
+# Keys are relative to the encoder module, not the full model.
+#
+# Derived mechanically from configs/paper_weight_mapping.yaml by stripping the
+# 'esm2.' source prefix and the 'encoder.' target prefix. UTR-LM checkpoints
+# carry a 'module.' prefix instead, which weights.load_weights removes before
+# the mapping is applied.
+#
+# The substantive renames are the token embedding and the per-layer FFN:
+#   embed_tokens.weight      -> embed_tokens.embedding.weight
+#   layers.N.fc1.{weight,bias} -> layers.N.ffn.fc1.{weight,bias}
+#   layers.N.fc2.{weight,bias} -> layers.N.ffn.fc2.{weight,bias}
+# Without them only 34.6% of encoder elements load and the FFN stays random.
+
+contact_head.regression.bias: contact_head.regression.bias
+contact_head.regression.weight: contact_head.regression.weight
+emb_layer_norm_after.bias: emb_layer_norm_after.bias
+emb_layer_norm_after.weight: emb_layer_norm_after.weight
+embed_tokens.weight: embed_tokens.embedding.weight
+layers.0.fc1.bias: layers.0.ffn.fc1.bias
+layers.0.fc1.weight: layers.0.ffn.fc1.weight
+layers.0.fc2.bias: layers.0.ffn.fc2.bias
+layers.0.fc2.weight: layers.0.ffn.fc2.weight
+layers.0.final_layer_norm.bias: layers.0.final_layer_norm.bias
+layers.0.final_layer_norm.weight: layers.0.final_layer_norm.weight
+layers.0.self_attn.k_proj.bias: layers.0.self_attn.k_proj.bias
+layers.0.self_attn.k_proj.weight: layers.0.self_attn.k_proj.weight
+layers.0.self_attn.out_proj.bias: layers.0.self_attn.out_proj.bias
+layers.0.self_attn.out_proj.weight: layers.0.self_attn.out_proj.weight
+layers.0.self_attn.q_proj.bias: layers.0.self_attn.q_proj.bias
+layers.0.self_attn.q_proj.weight: layers.0.self_attn.q_proj.weight
+layers.0.self_attn.rot_emb.inv_freq: layers.0.self_attn.rot_emb.inv_freq
+layers.0.self_attn.v_proj.bias: layers.0.self_attn.v_proj.bias
+layers.0.self_attn.v_proj.weight: layers.0.self_attn.v_proj.weight
+layers.0.self_attn_layer_norm.bias: layers.0.self_attn_layer_norm.bias
+layers.0.self_attn_layer_norm.weight: layers.0.self_attn_layer_norm.weight
+layers.1.fc1.bias: layers.1.ffn.fc1.bias
+layers.1.fc1.weight: layers.1.ffn.fc1.weight
+layers.1.fc2.bias: layers.1.ffn.fc2.bias
+layers.1.fc2.weight: layers.1.ffn.fc2.weight
+layers.1.final_layer_norm.bias: layers.1.final_layer_norm.bias
+layers.1.final_layer_norm.weight: layers.1.final_layer_norm.weight
+layers.1.self_attn.k_proj.bias: layers.1.self_attn.k_proj.bias
+layers.1.self_attn.k_proj.weight: layers.1.self_attn.k_proj.weight
+layers.1.self_attn.out_proj.bias: layers.1.self_attn.out_proj.bias
+layers.1.self_attn.out_proj.weight: layers.1.self_attn.out_proj.weight
+layers.1.self_attn.q_proj.bias: layers.1.self_attn.q_proj.bias
+layers.1.self_attn.q_proj.weight: layers.1.self_attn.q_proj.weight
+layers.1.self_attn.rot_emb.inv_freq: layers.1.self_attn.rot_emb.inv_freq
+layers.1.self_attn.v_proj.bias: layers.1.self_attn.v_proj.bias
+layers.1.self_attn.v_proj.weight: layers.1.self_attn.v_proj.weight
+layers.1.self_attn_layer_norm.bias: layers.1.self_attn_layer_norm.bias
+layers.1.self_attn_layer_norm.weight: layers.1.self_attn_layer_norm.weight
+layers.2.fc1.bias: layers.2.ffn.fc1.bias
+layers.2.fc1.weight: layers.2.ffn.fc1.weight
+layers.2.fc2.bias: layers.2.ffn.fc2.bias
+layers.2.fc2.weight: layers.2.ffn.fc2.weight
+layers.2.final_layer_norm.bias: layers.2.final_layer_norm.bias
+layers.2.final_layer_norm.weight: layers.2.final_layer_norm.weight
+layers.2.self_attn.k_proj.bias: layers.2.self_attn.k_proj.bias
+layers.2.self_attn.k_proj.weight: layers.2.self_attn.k_proj.weight
+layers.2.self_attn.out_proj.bias: layers.2.self_attn.out_proj.bias
+layers.2.self_attn.out_proj.weight: layers.2.self_attn.out_proj.weight
+layers.2.self_attn.q_proj.bias: layers.2.self_attn.q_proj.bias
+layers.2.self_attn.q_proj.weight: layers.2.self_attn.q_proj.weight
+layers.2.self_attn.rot_emb.inv_freq: layers.2.self_attn.rot_emb.inv_freq
+layers.2.self_attn.v_proj.bias: layers.2.self_attn.v_proj.bias
+layers.2.self_attn.v_proj.weight: layers.2.self_attn.v_proj.weight
+layers.2.self_attn_layer_norm.bias: layers.2.self_attn_layer_norm.bias
+layers.2.self_attn_layer_norm.weight: layers.2.self_attn_layer_norm.weight
+layers.3.fc1.bias: layers.3.ffn.fc1.bias
+layers.3.fc1.weight: layers.3.ffn.fc1.weight
+layers.3.fc2.bias: layers.3.ffn.fc2.bias
+layers.3.fc2.weight: layers.3.ffn.fc2.weight
+layers.3.final_layer_norm.bias: layers.3.final_layer_norm.bias
+layers.3.final_layer_norm.weight: layers.3.final_layer_norm.weight
+layers.3.self_attn.k_proj.bias: layers.3.self_attn.k_proj.bias
+layers.3.self_attn.k_proj.weight: layers.3.self_attn.k_proj.weight
+layers.3.self_attn.out_proj.bias: layers.3.self_attn.out_proj.bias
+layers.3.self_attn.out_proj.weight: layers.3.self_attn.out_proj.weight
+layers.3.self_attn.q_proj.bias: layers.3.self_attn.q_proj.bias
+layers.3.self_attn.q_proj.weight: layers.3.self_attn.q_proj.weight
+layers.3.self_attn.rot_emb.inv_freq: layers.3.self_attn.rot_emb.inv_freq
+layers.3.self_attn.v_proj.bias: layers.3.self_attn.v_proj.bias
+layers.3.self_attn.v_proj.weight: layers.3.self_attn.v_proj.weight
+layers.3.self_attn_layer_norm.bias: layers.3.self_attn_layer_norm.bias
+layers.3.self_attn_layer_norm.weight: layers.3.self_attn_layer_norm.weight
+layers.4.fc1.bias: layers.4.ffn.fc1.bias
+layers.4.fc1.weight: layers.4.ffn.fc1.weight
+layers.4.fc2.bias: layers.4.ffn.fc2.bias
+layers.4.fc2.weight: layers.4.ffn.fc2.weight
+layers.4.final_layer_norm.bias: layers.4.final_layer_norm.bias
+layers.4.final_layer_norm.weight: layers.4.final_layer_norm.weight
+layers.4.self_attn.k_proj.bias: layers.4.self_attn.k_proj.bias
+layers.4.self_attn.k_proj.weight: layers.4.self_attn.k_proj.weight
+layers.4.self_attn.out_proj.bias: layers.4.self_attn.out_proj.bias
+layers.4.self_attn.out_proj.weight: layers.4.self_attn.out_proj.weight
+layers.4.self_attn.q_proj.bias: layers.4.self_attn.q_proj.bias
+layers.4.self_attn.q_proj.weight: layers.4.self_attn.q_proj.weight
+layers.4.self_attn.rot_emb.inv_freq: layers.4.self_attn.rot_emb.inv_freq
+layers.4.self_attn.v_proj.bias: layers.4.self_attn.v_proj.bias
+layers.4.self_attn.v_proj.weight: layers.4.self_attn.v_proj.weight
+layers.4.self_attn_layer_norm.bias: layers.4.self_attn_layer_norm.bias
+layers.4.self_attn_layer_norm.weight: layers.4.self_attn_layer_norm.weight
+layers.5.fc1.bias: layers.5.ffn.fc1.bias
+layers.5.fc1.weight: layers.5.ffn.fc1.weight
+layers.5.fc2.bias: layers.5.ffn.fc2.bias
+layers.5.fc2.weight: layers.5.ffn.fc2.weight
+layers.5.final_layer_norm.bias: layers.5.final_layer_norm.bias
+layers.5.final_layer_norm.weight: layers.5.final_layer_norm.weight
+layers.5.self_attn.k_proj.bias: layers.5.self_attn.k_proj.bias
+layers.5.self_attn.k_proj.weight: layers.5.self_attn.k_proj.weight
+layers.5.self_attn.out_proj.bias: layers.5.self_attn.out_proj.bias
+layers.5.self_attn.out_proj.weight: layers.5.self_attn.out_proj.weight
+layers.5.self_attn.q_proj.bias: layers.5.self_attn.q_proj.bias
+layers.5.self_attn.q_proj.weight: layers.5.self_attn.q_proj.weight
+layers.5.self_attn.rot_emb.inv_freq: layers.5.self_attn.rot_emb.inv_freq
+layers.5.self_attn.v_proj.bias: layers.5.self_attn.v_proj.bias
+layers.5.self_attn.v_proj.weight: layers.5.self_attn.v_proj.weight
+layers.5.self_attn_layer_norm.bias: layers.5.self_attn_layer_norm.bias
+layers.5.self_attn_layer_norm.weight: layers.5.self_attn_layer_norm.weight
+lm_head.bias: lm_head.bias
+lm_head.dense.bias: lm_head.dense.bias
+lm_head.dense.weight: lm_head.dense.weight
+lm_head.layer_norm.bias: lm_head.layer_norm.bias
+lm_head.layer_norm.weight: lm_head.layer_norm.weight
+lm_head.weight: lm_head.weight
+structure_linear.bias: structure_linear.bias
+structure_linear.weight: structure_linear.weight
+supervised_linear.bias: supervised_linear.bias
+supervised_linear.weight: supervised_linear.weight

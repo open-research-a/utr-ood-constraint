@@ -1,0 +1,34 @@
+# UTR-Insight paper model configuration (Pan et al., 2025, BMC Genomics)
+# Used with the published checkpoint (model_paper.pkl)
+
+[preprocessing]
+replace_t_with_u = false
+
+[tokenizer]
+tokens = ["<pad>", "<eos>", "<unk>", "A", "G", "C", "T", "<cls>", "<mask>", "<sep>"]
+add_bos = true
+add_eos = true
+padding_side = "left"
+pad_to_fixed_length = 102
+
+[model]
+vocab_size = 10
+hidden_size = 128
+dropout = 0.1
+convformer_layers = 3
+conv_kernel_sizes = [7, 5, 3]
+decoder_behavior = "final_block_only"
+convformer_ln_position = "post_conv"
+frame_pooling = true
+frame_pooling_reverse = true
+frame_pooling_modes = ["max", "mean"]
+mlp_hidden_dims = [40, 160, 40]
+activation = "relu"
+output_dim = 1
+use_experiment_indicator = true
+experiment_indicator_dim = 2
+use_deconv = true
+use_bias_kv = true
+
+[model.encoder]
+use_rotary = true

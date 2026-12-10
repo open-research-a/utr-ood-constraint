@@ -1,0 +1,38 @@
+# The environment every number in this package was produced in.
+#
+# Use this for anything that runs the evaluator: OOD re-scoring, GA re-runs,
+# reference-cache builds, pseudo-perplexity.  The figures and the manuscript
+# values can be regenerated from repro/data/ with requirements.txt instead.
+#
+#   conda env create -f environment.yml
+#   conda activate utr-ood-constraint
+#
+# torch 2.0.1+cu117 is what the runs used.  Newer CUDA builds of the same torch
+# version give the same fp32 results; changing the torch version is a change of
+# instrument and is not a reproduction of these numbers.
+name: utr-ood-constraint
+channels:
+  - pytorch
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.9.13
+  - numpy=1.26.4
+  - pandas=1.4.3
+  - matplotlib=3.8.4
+  - scipy=1.13.0
+  - scikit-learn=1.6.1
+  - viennarna=2.7.2
+  - pip
+  - pip:
+      - torch==2.0.1+cu117
+      - --extra-index-url https://download.pytorch.org/whl/cu117
+      - pymoo==0.6.1.5
+      - umap-learn==0.5.11
+      - tomli==2.4.0
+      - tomli-w
+      - pydantic>=2.0
+      - pyyaml
+      - typer>=0.9
+      - tqdm
+      - pyarrow

@@ -1,0 +1,19 @@
+# Fetched third-party weights -- never committed (see NOTICE).
+/checkpoints/
+
+# Fetched or rebuilt inputs, too large for the git tree.
+/data/utrlm/
+/data/GSE114002/
+/data/ood_reference_cache/
+
+# Produced by running the pipeline.
+/runs/
+/results/
+
+# repro/figures/ and repro/results/ are committed on purpose: run_all.sh
+# overwrites them, so "git diff" after a run shows whether anything moved.
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/

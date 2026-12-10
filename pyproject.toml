@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "utr-ood-constraint"
+version = "1.0.0"
+description = "Distribution (OOD) constraints for GA-based 5' UTR design: reproduction package"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Ryohei Yamaguchi" }]
+maintainers = [{ name = "Ryohei Yamaguchi" }]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "torch",
+    "pymoo",
+    "umap-learn",
+    "pyarrow",
+    "pydantic>=2.0",
+    "pyyaml",
+    "typer>=0.9",
+    "tqdm",
+    "tomli; python_version < '3.11'",
+    "tomli-w",
+]
+
+[project.optional-dependencies]
+# Structural accessibility (the MO-Acc condition) calls RNAplfold.
+structure = ["viennarna"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+utr-design = "utr_design.cli:main"
+utrinsight-clean = "utrinsight_clean.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/utr_design", "src/utrinsight_clean"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/utrinsight_clean/configs/paper_model.toml" = "utrinsight_clean/configs/paper_model.toml"
+"src/utrinsight_clean/configs/paper_weight_mapping.yaml" = "utrinsight_clean/configs/paper_weight_mapping.yaml"
+"src/utrinsight_clean/configs/utrlm_encoder_weight_mapping.yaml" = "utrinsight_clean/configs/utrlm_encoder_weight_mapping.yaml"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[project.urls]
+Repository = "https://github.com/open-research-a/utr-ood-constraint"

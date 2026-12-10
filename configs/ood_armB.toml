@@ -1,0 +1,101 @@
+# OOD evaluation against the retrained evaluator (arm B).
+#
+# Identical to configs/ood.toml apart from the checkpoint and the cache
+# directory.  This lineage scores the archives produced by the checkpoint
+# retrained here from public data:
+# UTR-LM warm-start + supervised MRL, with no read-count filtering.
+#
+# Usage:
+#   python -m utr_design.cli ood \
+#       --archive-dir runs/my_opt_run \
+#       --config configs/ood.toml
+#
+# Output:
+#   <archive-dir>/ood/ood_scores.tsv   — per-sequence OOD scores
+#   <archive-dir>/ood/ood_meta.json    — thresholds and metadata
+
+# ---------------------------------------------------------------------------
+# Encoder used for embeddings (kNN OOD scoring).  Pseudo-perplexity is not
+# part of the OOD score reported in the paper and is not computed here; see
+# scripts/pppl/ for the separate measurement.
+# ---------------------------------------------------------------------------
+[model]
+# Checkpoint for the clean-room implementation (utrinsight_clean), retrained
+# here from public data.  It ships with this repository under armB/ and needs
+# no download.  Can be overridden by --model-path.
+model_path = "armB/checkpoints/best.pt"
+
+# Encoder implementation.
+#   "clean"              utrinsight_clean (default; the only backend for new work)
+#   (the "legacy-utr-insight" backend reaches a fork that states no licence,
+#    is not redistributable, and is absent from this package)
+backend = "clean"
+
+# Forward-pass precision.  Fixed and recorded because the embedding *is* the
+# instrument: bf16 autocast moves the L2-normalised vector by a cosine distance
+# of up to ~2.6e-3, and the p90 OOD threshold is ~0.023.
+precision = "fp32"
+
+# Pooling definition: mean over nucleotide positions only (no CLS, EOS, padding).
+# Do not switch to the clean package's "encoder_mean", which includes CLS/EOS and
+# therefore carries a length-dependent offset (3.0e-3 at 25 nt, 2.0e-4 at 100 nt).
+pooling = "body_mean"
+
+# Compute device: "cuda" or "cpu"
+device = "cuda"
+
+# Model architecture hyperparameters (legacy backend only; must match the checkpoint)
+layers    = 6
+embed_dim = 128
+heads     = 16
+
+# ---------------------------------------------------------------------------
+# kNN hyperparameters
+# ---------------------------------------------------------------------------
+[knn]
+# Number of nearest neighbors for kNN distance computation
+k = 5
+
+# Distance metric for embedding kNN.
+# "cosine"    — recommended for Transformer representations (default).
+#               With L2-normalized embeddings, cosine distance = 1 - cos(u,v)
+#               and is consistent with deep kNN OOD literature.
+# "euclidean" — Euclidean L2 distance (comparison / ablation).
+# Future: "mahalanobis" is intended as a separate scorer, not wired here.
+embedding_knn_metric = "cosine"
+
+# L2-normalize embeddings before kNN fitting and querying.
+# Strongly recommended when embedding_knn_metric = "cosine".
+# Can be set to false for ablation with raw Euclidean distance.
+embedding_l2_normalize = true
+
+# ---------------------------------------------------------------------------
+# Reference datasets
+# Each entry must have 'label' and 'path'.
+# 'sequence_column' is only used for CSV/TSV files (default: "utr").
+#
+# Supported file formats:
+#   .fasta / .fa      — FASTA format
+#   .csv              — comma-separated; reads column specified by sequence_column
+#   .tsv / .tab       — tab-separated; reads column specified by sequence_column
+#   .txt              — tries CSV-with-tab first, falls back to one-sequence-per-line
+#   (other)           — one sequence per line (plain text)
+# ---------------------------------------------------------------------------
+
+[[reference_datasets]]
+label           = "encoder_pretrain"
+path            = "data/utrlm/Fivespecies_Cao_energy_structure_CaoEnergyNormalDist_255795sequence.fasta"
+# sequence_column = "utr"   # uncomment if CSV/TSV
+cache_dir       = "data/ood_reference_cache/armB/encoder_pretrain"
+
+[[reference_datasets]]
+label           = "utrinsight_supervised_train"
+path            = "data/GSE114002/gse114002_merged.csv"
+sequence_column = "utr"
+cache_dir       = "data/ood_reference_cache/armB/utrinsight_supervised_train"
+
+# ---------------------------------------------------------------------------
+# Output directory (optional; default: <archive-dir>/ood/)
+# ---------------------------------------------------------------------------
+[output]
+# output_dir = "results/ood/my_analysis"

@@ -1,0 +1,221 @@
+# Weight mapping: checkpoint_key -> model_key
+# Only entries where checkpoint_key != model_key are listed.
+
+# --- Encoder (esm2 -> encoder) ---
+esm2.embed_tokens.weight: encoder.embed_tokens.embedding.weight
+
+# Encoder layer 0
+esm2.layers.0.self_attn.q_proj.weight: encoder.layers.0.self_attn.q_proj.weight
+esm2.layers.0.self_attn.q_proj.bias: encoder.layers.0.self_attn.q_proj.bias
+esm2.layers.0.self_attn.k_proj.weight: encoder.layers.0.self_attn.k_proj.weight
+esm2.layers.0.self_attn.k_proj.bias: encoder.layers.0.self_attn.k_proj.bias
+esm2.layers.0.self_attn.v_proj.weight: encoder.layers.0.self_attn.v_proj.weight
+esm2.layers.0.self_attn.v_proj.bias: encoder.layers.0.self_attn.v_proj.bias
+esm2.layers.0.self_attn.out_proj.weight: encoder.layers.0.self_attn.out_proj.weight
+esm2.layers.0.self_attn.out_proj.bias: encoder.layers.0.self_attn.out_proj.bias
+esm2.layers.0.self_attn.rot_emb.inv_freq: encoder.layers.0.self_attn.rot_emb.inv_freq
+esm2.layers.0.self_attn_layer_norm.weight: encoder.layers.0.self_attn_layer_norm.weight
+esm2.layers.0.self_attn_layer_norm.bias: encoder.layers.0.self_attn_layer_norm.bias
+esm2.layers.0.fc1.weight: encoder.layers.0.ffn.fc1.weight
+esm2.layers.0.fc1.bias: encoder.layers.0.ffn.fc1.bias
+esm2.layers.0.fc2.weight: encoder.layers.0.ffn.fc2.weight
+esm2.layers.0.fc2.bias: encoder.layers.0.ffn.fc2.bias
+esm2.layers.0.final_layer_norm.weight: encoder.layers.0.final_layer_norm.weight
+esm2.layers.0.final_layer_norm.bias: encoder.layers.0.final_layer_norm.bias
+
+# Encoder layer 1
+esm2.layers.1.self_attn.q_proj.weight: encoder.layers.1.self_attn.q_proj.weight
+esm2.layers.1.self_attn.q_proj.bias: encoder.layers.1.self_attn.q_proj.bias
+esm2.layers.1.self_attn.k_proj.weight: encoder.layers.1.self_attn.k_proj.weight
+esm2.layers.1.self_attn.k_proj.bias: encoder.layers.1.self_attn.k_proj.bias
+esm2.layers.1.self_attn.v_proj.weight: encoder.layers.1.self_attn.v_proj.weight
+esm2.layers.1.self_attn.v_proj.bias: encoder.layers.1.self_attn.v_proj.bias
+esm2.layers.1.self_attn.out_proj.weight: encoder.layers.1.self_attn.out_proj.weight
+esm2.layers.1.self_attn.out_proj.bias: encoder.layers.1.self_attn.out_proj.bias
+esm2.layers.1.self_attn.rot_emb.inv_freq: encoder.layers.1.self_attn.rot_emb.inv_freq
+esm2.layers.1.self_attn_layer_norm.weight: encoder.layers.1.self_attn_layer_norm.weight
+esm2.layers.1.self_attn_layer_norm.bias: encoder.layers.1.self_attn_layer_norm.bias
+esm2.layers.1.fc1.weight: encoder.layers.1.ffn.fc1.weight
+esm2.layers.1.fc1.bias: encoder.layers.1.ffn.fc1.bias
+esm2.layers.1.fc2.weight: encoder.layers.1.ffn.fc2.weight
+esm2.layers.1.fc2.bias: encoder.layers.1.ffn.fc2.bias
+esm2.layers.1.final_layer_norm.weight: encoder.layers.1.final_layer_norm.weight
+esm2.layers.1.final_layer_norm.bias: encoder.layers.1.final_layer_norm.bias
+
+# Encoder layer 2
+esm2.layers.2.self_attn.q_proj.weight: encoder.layers.2.self_attn.q_proj.weight
+esm2.layers.2.self_attn.q_proj.bias: encoder.layers.2.self_attn.q_proj.bias
+esm2.layers.2.self_attn.k_proj.weight: encoder.layers.2.self_attn.k_proj.weight
+esm2.layers.2.self_attn.k_proj.bias: encoder.layers.2.self_attn.k_proj.bias
+esm2.layers.2.self_attn.v_proj.weight: encoder.layers.2.self_attn.v_proj.weight
+esm2.layers.2.self_attn.v_proj.bias: encoder.layers.2.self_attn.v_proj.bias
+esm2.layers.2.self_attn.out_proj.weight: encoder.layers.2.self_attn.out_proj.weight
+esm2.layers.2.self_attn.out_proj.bias: encoder.layers.2.self_attn.out_proj.bias
+esm2.layers.2.self_attn.rot_emb.inv_freq: encoder.layers.2.self_attn.rot_emb.inv_freq
+esm2.layers.2.self_attn_layer_norm.weight: encoder.layers.2.self_attn_layer_norm.weight
+esm2.layers.2.self_attn_layer_norm.bias: encoder.layers.2.self_attn_layer_norm.bias
+esm2.layers.2.fc1.weight: encoder.layers.2.ffn.fc1.weight
+esm2.layers.2.fc1.bias: encoder.layers.2.ffn.fc1.bias
+esm2.layers.2.fc2.weight: encoder.layers.2.ffn.fc2.weight
+esm2.layers.2.fc2.bias: encoder.layers.2.ffn.fc2.bias
+esm2.layers.2.final_layer_norm.weight: encoder.layers.2.final_layer_norm.weight
+esm2.layers.2.final_layer_norm.bias: encoder.layers.2.final_layer_norm.bias
+
+# Encoder layer 3
+esm2.layers.3.self_attn.q_proj.weight: encoder.layers.3.self_attn.q_proj.weight
+esm2.layers.3.self_attn.q_proj.bias: encoder.layers.3.self_attn.q_proj.bias
+esm2.layers.3.self_attn.k_proj.weight: encoder.layers.3.self_attn.k_proj.weight
+esm2.layers.3.self_attn.k_proj.bias: encoder.layers.3.self_attn.k_proj.bias
+esm2.layers.3.self_attn.v_proj.weight: encoder.layers.3.self_attn.v_proj.weight
+esm2.layers.3.self_attn.v_proj.bias: encoder.layers.3.self_attn.v_proj.bias
+esm2.layers.3.self_attn.out_proj.weight: encoder.layers.3.self_attn.out_proj.weight
+esm2.layers.3.self_attn.out_proj.bias: encoder.layers.3.self_attn.out_proj.bias
+esm2.layers.3.self_attn.rot_emb.inv_freq: encoder.layers.3.self_attn.rot_emb.inv_freq
+esm2.layers.3.self_attn_layer_norm.weight: encoder.layers.3.self_attn_layer_norm.weight
+esm2.layers.3.self_attn_layer_norm.bias: encoder.layers.3.self_attn_layer_norm.bias
+esm2.layers.3.fc1.weight: encoder.layers.3.ffn.fc1.weight
+esm2.layers.3.fc1.bias: encoder.layers.3.ffn.fc1.bias
+esm2.layers.3.fc2.weight: encoder.layers.3.ffn.fc2.weight
+esm2.layers.3.fc2.bias: encoder.layers.3.ffn.fc2.bias
+esm2.layers.3.final_layer_norm.weight: encoder.layers.3.final_layer_norm.weight
+esm2.layers.3.final_layer_norm.bias: encoder.layers.3.final_layer_norm.bias
+
+# Encoder layer 4
+esm2.layers.4.self_attn.q_proj.weight: encoder.layers.4.self_attn.q_proj.weight
+esm2.layers.4.self_attn.q_proj.bias: encoder.layers.4.self_attn.q_proj.bias
+esm2.layers.4.self_attn.k_proj.weight: encoder.layers.4.self_attn.k_proj.weight
+esm2.layers.4.self_attn.k_proj.bias: encoder.layers.4.self_attn.k_proj.bias
+esm2.layers.4.self_attn.v_proj.weight: encoder.layers.4.self_attn.v_proj.weight
+esm2.layers.4.self_attn.v_proj.bias: encoder.layers.4.self_attn.v_proj.bias
+esm2.layers.4.self_attn.out_proj.weight: encoder.layers.4.self_attn.out_proj.weight
+esm2.layers.4.self_attn.out_proj.bias: encoder.layers.4.self_attn.out_proj.bias
+esm2.layers.4.self_attn.rot_emb.inv_freq: encoder.layers.4.self_attn.rot_emb.inv_freq
+esm2.layers.4.self_attn_layer_norm.weight: encoder.layers.4.self_attn_layer_norm.weight
+esm2.layers.4.self_attn_layer_norm.bias: encoder.layers.4.self_attn_layer_norm.bias
+esm2.layers.4.fc1.weight: encoder.layers.4.ffn.fc1.weight
+esm2.layers.4.fc1.bias: encoder.layers.4.ffn.fc1.bias
+esm2.layers.4.fc2.weight: encoder.layers.4.ffn.fc2.weight
+esm2.layers.4.fc2.bias: encoder.layers.4.ffn.fc2.bias
+esm2.layers.4.final_layer_norm.weight: encoder.layers.4.final_layer_norm.weight
+esm2.layers.4.final_layer_norm.bias: encoder.layers.4.final_layer_norm.bias
+
+# Encoder layer 5
+esm2.layers.5.self_attn.q_proj.weight: encoder.layers.5.self_attn.q_proj.weight
+esm2.layers.5.self_attn.q_proj.bias: encoder.layers.5.self_attn.q_proj.bias
+esm2.layers.5.self_attn.k_proj.weight: encoder.layers.5.self_attn.k_proj.weight
+esm2.layers.5.self_attn.k_proj.bias: encoder.layers.5.self_attn.k_proj.bias
+esm2.layers.5.self_attn.v_proj.weight: encoder.layers.5.self_attn.v_proj.weight
+esm2.layers.5.self_attn.v_proj.bias: encoder.layers.5.self_attn.v_proj.bias
+esm2.layers.5.self_attn.out_proj.weight: encoder.layers.5.self_attn.out_proj.weight
+esm2.layers.5.self_attn.out_proj.bias: encoder.layers.5.self_attn.out_proj.bias
+esm2.layers.5.self_attn.rot_emb.inv_freq: encoder.layers.5.self_attn.rot_emb.inv_freq
+esm2.layers.5.self_attn_layer_norm.weight: encoder.layers.5.self_attn_layer_norm.weight
+esm2.layers.5.self_attn_layer_norm.bias: encoder.layers.5.self_attn_layer_norm.bias
+esm2.layers.5.fc1.weight: encoder.layers.5.ffn.fc1.weight
+esm2.layers.5.fc1.bias: encoder.layers.5.ffn.fc1.bias
+esm2.layers.5.fc2.weight: encoder.layers.5.ffn.fc2.weight
+esm2.layers.5.fc2.bias: encoder.layers.5.ffn.fc2.bias
+esm2.layers.5.final_layer_norm.weight: encoder.layers.5.final_layer_norm.weight
+esm2.layers.5.final_layer_norm.bias: encoder.layers.5.final_layer_norm.bias
+
+# Encoder non-layer parameters
+esm2.contact_head.regression.weight: encoder.contact_head.regression.weight
+esm2.contact_head.regression.bias: encoder.contact_head.regression.bias
+esm2.emb_layer_norm_after.weight: encoder.emb_layer_norm_after.weight
+esm2.emb_layer_norm_after.bias: encoder.emb_layer_norm_after.bias
+esm2.lm_head.weight: encoder.lm_head.weight
+esm2.lm_head.bias: encoder.lm_head.bias
+esm2.lm_head.dense.weight: encoder.lm_head.dense.weight
+esm2.lm_head.dense.bias: encoder.lm_head.dense.bias
+esm2.lm_head.layer_norm.weight: encoder.lm_head.layer_norm.weight
+esm2.lm_head.layer_norm.bias: encoder.lm_head.layer_norm.bias
+esm2.supervised_linear.weight: encoder.supervised_linear.weight
+esm2.supervised_linear.bias: encoder.supervised_linear.bias
+esm2.structure_linear.weight: encoder.structure_linear.weight
+esm2.structure_linear.bias: encoder.structure_linear.bias
+
+# --- Convformer (convtransformer_decoder -> convformer.blocks) ---
+
+# Convformer block 0
+convtransformer_decoder.0.self_attn.q_proj.weight: convformer.blocks.0.self_attn.q_proj.weight
+convtransformer_decoder.0.self_attn.q_proj.bias: convformer.blocks.0.self_attn.q_proj.bias
+convtransformer_decoder.0.self_attn.k_proj.weight: convformer.blocks.0.self_attn.k_proj.weight
+convtransformer_decoder.0.self_attn.k_proj.bias: convformer.blocks.0.self_attn.k_proj.bias
+convtransformer_decoder.0.self_attn.v_proj.weight: convformer.blocks.0.self_attn.v_proj.weight
+convtransformer_decoder.0.self_attn.v_proj.bias: convformer.blocks.0.self_attn.v_proj.bias
+convtransformer_decoder.0.self_attn.out_proj.weight: convformer.blocks.0.self_attn.out_proj.weight
+convtransformer_decoder.0.self_attn.out_proj.bias: convformer.blocks.0.self_attn.out_proj.bias
+convtransformer_decoder.0.self_attn.bias_k: convformer.blocks.0.self_attn.bias_k
+convtransformer_decoder.0.self_attn.bias_v: convformer.blocks.0.self_attn.bias_v
+convtransformer_decoder.0.self_attn_layer_norm.weight: convformer.blocks.0.self_attn_layer_norm.weight
+convtransformer_decoder.0.self_attn_layer_norm.bias: convformer.blocks.0.self_attn_layer_norm.bias
+convtransformer_decoder.0.fc1.weight: convformer.blocks.0.ffn.fc1.weight
+convtransformer_decoder.0.fc1.bias: convformer.blocks.0.ffn.fc1.bias
+convtransformer_decoder.0.fc2.weight: convformer.blocks.0.ffn.fc2.weight
+convtransformer_decoder.0.fc2.bias: convformer.blocks.0.ffn.fc2.bias
+convtransformer_decoder.0.final_layer_norm.weight: convformer.blocks.0.final_layer_norm.weight
+convtransformer_decoder.0.final_layer_norm.bias: convformer.blocks.0.final_layer_norm.bias
+convtransformer_decoder.0.conv.weight: convformer.blocks.0.conv.weight
+convtransformer_decoder.0.conv.bias: convformer.blocks.0.conv.bias
+convtransformer_decoder.0.deconv.weight: convformer.blocks.0.deconv.weight
+convtransformer_decoder.0.deconv.bias: convformer.blocks.0.deconv.bias
+
+# Convformer block 1
+convtransformer_decoder.1.self_attn.q_proj.weight: convformer.blocks.1.self_attn.q_proj.weight
+convtransformer_decoder.1.self_attn.q_proj.bias: convformer.blocks.1.self_attn.q_proj.bias
+convtransformer_decoder.1.self_attn.k_proj.weight: convformer.blocks.1.self_attn.k_proj.weight
+convtransformer_decoder.1.self_attn.k_proj.bias: convformer.blocks.1.self_attn.k_proj.bias
+convtransformer_decoder.1.self_attn.v_proj.weight: convformer.blocks.1.self_attn.v_proj.weight
+convtransformer_decoder.1.self_attn.v_proj.bias: convformer.blocks.1.self_attn.v_proj.bias
+convtransformer_decoder.1.self_attn.out_proj.weight: convformer.blocks.1.self_attn.out_proj.weight
+convtransformer_decoder.1.self_attn.out_proj.bias: convformer.blocks.1.self_attn.out_proj.bias
+convtransformer_decoder.1.self_attn.bias_k: convformer.blocks.1.self_attn.bias_k
+convtransformer_decoder.1.self_attn.bias_v: convformer.blocks.1.self_attn.bias_v
+convtransformer_decoder.1.self_attn_layer_norm.weight: convformer.blocks.1.self_attn_layer_norm.weight
+convtransformer_decoder.1.self_attn_layer_norm.bias: convformer.blocks.1.self_attn_layer_norm.bias
+convtransformer_decoder.1.fc1.weight: convformer.blocks.1.ffn.fc1.weight
+convtransformer_decoder.1.fc1.bias: convformer.blocks.1.ffn.fc1.bias
+convtransformer_decoder.1.fc2.weight: convformer.blocks.1.ffn.fc2.weight
+convtransformer_decoder.1.fc2.bias: convformer.blocks.1.ffn.fc2.bias
+convtransformer_decoder.1.final_layer_norm.weight: convformer.blocks.1.final_layer_norm.weight
+convtransformer_decoder.1.final_layer_norm.bias: convformer.blocks.1.final_layer_norm.bias
+convtransformer_decoder.1.conv.weight: convformer.blocks.1.conv.weight
+convtransformer_decoder.1.conv.bias: convformer.blocks.1.conv.bias
+convtransformer_decoder.1.deconv.weight: convformer.blocks.1.deconv.weight
+convtransformer_decoder.1.deconv.bias: convformer.blocks.1.deconv.bias
+
+# Convformer block 2
+convtransformer_decoder.2.self_attn.q_proj.weight: convformer.blocks.2.self_attn.q_proj.weight
+convtransformer_decoder.2.self_attn.q_proj.bias: convformer.blocks.2.self_attn.q_proj.bias
+convtransformer_decoder.2.self_attn.k_proj.weight: convformer.blocks.2.self_attn.k_proj.weight
+convtransformer_decoder.2.self_attn.k_proj.bias: convformer.blocks.2.self_attn.k_proj.bias
+convtransformer_decoder.2.self_attn.v_proj.weight: convformer.blocks.2.self_attn.v_proj.weight
+convtransformer_decoder.2.self_attn.v_proj.bias: convformer.blocks.2.self_attn.v_proj.bias
+convtransformer_decoder.2.self_attn.out_proj.weight: convformer.blocks.2.self_attn.out_proj.weight
+convtransformer_decoder.2.self_attn.out_proj.bias: convformer.blocks.2.self_attn.out_proj.bias
+convtransformer_decoder.2.self_attn.bias_k: convformer.blocks.2.self_attn.bias_k
+convtransformer_decoder.2.self_attn.bias_v: convformer.blocks.2.self_attn.bias_v
+convtransformer_decoder.2.self_attn_layer_norm.weight: convformer.blocks.2.self_attn_layer_norm.weight
+convtransformer_decoder.2.self_attn_layer_norm.bias: convformer.blocks.2.self_attn_layer_norm.bias
+convtransformer_decoder.2.fc1.weight: convformer.blocks.2.ffn.fc1.weight
+convtransformer_decoder.2.fc1.bias: convformer.blocks.2.ffn.fc1.bias
+convtransformer_decoder.2.fc2.weight: convformer.blocks.2.ffn.fc2.weight
+convtransformer_decoder.2.fc2.bias: convformer.blocks.2.ffn.fc2.bias
+convtransformer_decoder.2.final_layer_norm.weight: convformer.blocks.2.final_layer_norm.weight
+convtransformer_decoder.2.final_layer_norm.bias: convformer.blocks.2.final_layer_norm.bias
+convtransformer_decoder.2.conv.weight: convformer.blocks.2.conv.weight
+convtransformer_decoder.2.conv.bias: convformer.blocks.2.conv.bias
+convtransformer_decoder.2.deconv.weight: convformer.blocks.2.deconv.weight
+convtransformer_decoder.2.deconv.bias: convformer.blocks.2.deconv.bias
+
+# --- Head ---
+linear.weight: head.linear.weight
+linear.bias: head.linear.bias
+linear_2.weight: head.mid.0.weight
+linear_2.bias: head.mid.0.bias
+linear_3.weight: head.mid.1.weight
+linear_3.bias: head.mid.1.bias
+output.weight: head.output.weight
+output.bias: head.output.bias
+experiment_dense.weight: head.experiment_dense.weight
+experiment_dense.bias: head.experiment_dense.bias

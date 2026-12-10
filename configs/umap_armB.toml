@@ -1,0 +1,90 @@
+# UMAP Visualization Configuration — arm B (retrained evaluator)
+#
+# Identical to configs/umap.toml except for ood_config_path, which points at
+# the arm B encoder and the arm B reference caches.  Coordinates produced with
+# this config are NOT comparable with those under the published checkpoint.
+#
+# This config drives the 'umap' subcommand.
+# The embedding model, reference datasets, and their cache directories
+# are read from ood_config_path — do not duplicate those settings here.
+#
+# Usage:
+#   PYTHONPATH=src python -m utr_design.cli umap \
+#       --archive-dir runs/armB/knnpr-p95_seed42 \
+#       --config configs/umap.toml
+
+[umap]
+# Path to the OOD config — controls model, reference datasets, and cache dirs.
+# Embedding caches built by 'ood' are reused here automatically.
+ood_config_path = "configs/ood_armB.toml"
+
+# Save fitted PCA and UMAP models to <output_dir>/models/ for later reuse
+save_models = true
+
+# Optional fixed output directory. If omitted, defaults to <archive_dir>/umap/
+# output_dir = "results/umap_viz/my_run"
+
+
+[dim_reduce]
+# Whether to apply PCA before UMAP.
+# Recommended: true — reduces noise and speeds up UMAP fitting.
+use_pca = true
+
+# Number of PCA components fed into UMAP.
+# Rule of thumb: 50 covers ~99% variance for 128-dim ESM2 embeddings.
+n_pca_components = 50
+
+# UMAP output dimensionality (2 for scatter plots)
+n_umap_components = 2
+
+# Distance metric for UMAP.
+# "cosine" is preferred for L2-normalized Transformer embeddings.
+umap_metric = "cosine"
+
+# UMAP local neighborhood size.
+# Larger values produce more globally-coherent layouts.
+umap_n_neighbors = 15
+
+# Controls how tightly UMAP packs points.
+# Smaller = more compact clusters; larger = more spread.
+umap_min_dist = 0.1
+
+# Random seed for reproducibility. Stored in umap_meta.json.
+umap_random_state = 42
+
+# Which reference sequences are used to FIT (define) the coordinate system.
+# GA sequences are always projected (transform) onto this fixed system.
+#
+# Options:
+#   "pretrain_plus_supervised"  — default; uses both UTR-LM pretrain + UTR-Insight supervised
+#   "pretrain_only"             — only encoder_pretrain dataset
+#   "supervised_only"           — only utrinsight_supervised_train dataset
+fit_on = "pretrain_plus_supervised"
+
+
+[plot]
+# Draw per-generation centroid trajectory line with arrows
+show_centroid_trajectory = true
+
+# Draw 50th-percentile (IQR) variance ellipse around each generation centroid.
+# Can be slow when many generations have many points.
+show_variance_ellipse = false
+
+# Transparency of background (pretrain/supervised) scatter points
+alpha_background = 0.05
+
+# Point sizes
+background_point_size = 1.0   # pretrain + supervised background dots
+ga_point_size = 5.0            # GA archive points
+reference_marker_size = 150.0  # reference sequence star (★)
+selected_marker_size = 100.0   # selected candidates diamonds (◆)
+
+# Continuous scalar columns to render as separate color plots.
+# Each generates one umap_color_<col>.png in the output directory.
+# Columns must exist in archive_F (objectives) or ood_scores.tsv.
+color_columns = [
+    "obj_translation",
+    "obj_similarity",
+    "obj_accessibility",
+    "obj_looseness",
+]

@@ -1,0 +1,122 @@
+# Retraining, arm B: encoder warm-started from the UTR-LM pretrained weights,
+# then supervised MRL training.
+#
+# The architecture and hyperparameters follow the original UTR-Insight paper; the
+# [checkpoint] keys below are what make this the warm-started arm.
+#
+# Provenance of the warm-start weights: the file below is byte-identical to the
+# artifact published in the official UTR-LM repository (a96123155/UTR-LM,
+# GPL-3.0), verified by sha256
+# 1aaddcf323e92c8785eef0afafa19d30b7f7422d057a9fa6eb7a14c89275fb91 against a
+# fresh download from that repository.  It is UTR-LM's own work, so GPL-3.0
+# governs it and permits redistribution under GPL terms.
+#
+# Consequence: this directory is licensed GPL-3.0 and carries its own LICENSE
+# and NOTICE, apart from the Apache-2.0 licence of the rest of the package, so
+# that UTR-LM's terms travel with anything warm-started from its release.
+#
+# Warm-starting also brings a trained lm_head, so pseudo-perplexity remains
+# computable on this checkpoint.
+
+[project]
+name = "utrinsight-clean-armB-utrlm-warmstart"
+seed = 42
+output_dir = "runs/armB_utrlm_warmstart"
+
+[data]
+train_csv = "data/mrl/paper_split/train.csv"
+valid_csv = "data/mrl/paper_split/valid.csv"
+test_csv = "data/mrl/paper_split/test.csv"
+sequence_column = "sequence"
+target_column = "mrl"
+id_column = "sequence_id"
+total_reads_column = "total_reads"
+experiment_indicator_column = "experiment_indicator"
+include_input_columns = true
+
+[preprocessing]
+# GSE114002 sequences are ACGT; the paper tokenizer has a "T" token, so no
+# T-to-U rewriting.
+input_alphabet = "dna_or_rna"
+canonical_alphabet = "dna"
+replace_t_with_u = false
+allow_mixed_t_u = false
+uppercase = true
+strip_whitespace = true
+invalid_sequence_action = "error"
+min_length = 1
+max_length = 1022
+trained_domain_min_length = 25
+trained_domain_max_length = 100
+length_out_of_domain_action = "warn"
+
+[tokenizer]
+tokens = ["<pad>", "<eos>", "<unk>", "A", "G", "C", "T", "<cls>", "<mask>", "<sep>"]
+add_bos = true
+add_eos = true
+padding_side = "left"
+pad_to_fixed_length = 102
+
+[model]
+task = "mrl"
+vocab_size = 10
+hidden_size = 128
+dropout = 0.1
+convformer_layers = 3
+conv_kernel_sizes = [7, 5, 3]
+decoder_behavior = "final_block_only"
+convformer_ln_position = "post_conv"
+frame_pooling = true
+frame_pooling_reverse = true
+frame_pooling_modes = ["max", "mean"]
+mlp_hidden_dims = [40, 160, 40]
+activation = "relu"
+output_dim = 1
+use_experiment_indicator = true
+experiment_indicator_dim = 2
+use_deconv = true
+use_bias_kv = true
+
+[model.encoder]
+implementation = "pytorch_esmlike"
+hidden_size = 128
+num_layers = 6
+num_attention_heads = 16
+intermediate_size = 512
+activation = "gelu"
+layer_norm_eps = 1e-5
+dropout = 0.1
+attention_dropout = 0.1
+pre_layer_norm = true
+embedding_scale = "auto"
+use_rotary = true
+token_dropout = true
+position_id_offset = "auto"
+
+[training]
+epochs = 300
+batch_size = 64
+optimizer = "sgd"
+learning_rate = 1e-4
+momentum = 0.9
+weight_decay = 1e-4
+loss = "huber"
+huber_delta = 1.0
+gradient_clip_norm = 0.0
+amp = false
+num_workers = 4
+save_best_metric = "r2"
+save_best_mode = "max"
+save_last = true
+log_every_steps = 200
+eval_every_epochs = 1
+freeze_policy = "train_all"
+freeze_encoder_n_epochs = 0
+
+[checkpoint]
+init_encoder_checkpoint = "checkpoints/utrlm_pretrain_epoch115.pkl"  # bash scripts/fetch/utrlm_weights.sh
+init_encoder_weight_mapping = "src/utrinsight_clean/configs/utrlm_encoder_weight_mapping.yaml"
+init_encoder_min_coverage = 0.99
+resume_checkpoint = ""
+strict_load = false
+save_model_state_only = false

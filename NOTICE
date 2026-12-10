@@ -1,0 +1,33 @@
+utr-ood-constraint
+Copyright 2026 AGC Inc.
+
+This product includes software developed at AGC Inc.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE), with one
+exception: armB/ is licensed under GPL-3.0 (see armB/LICENSE and armB/NOTICE).
+
+Third-party material
+--------------------
+
+1. UTR-Insight checkpoint (not included; fetched by the user)
+   github.com/pansaichao/UTR_Insight -- Model/utr_insight/model_epoch199.pkl
+   sha256 48a97ed71eb228fa217674d0f2e0e91a75b7ea4c48036ad8434b7a52480a5445
+   The upstream repository states no licence.  These weights are NOT
+   redistributed here; scripts/fetch/checkpoint.sh fetches them from source and
+   verifies the hash.
+   Pan, S. et al. (2025).
+
+2. UTR-LM pretraining weights (not included)
+   github.com/a96123155/UTR-LM, GPL-3.0.  Used to warm-start the arm B
+   checkpoint; see armB/NOTICE.
+   Chu, Y. et al. Nature Machine Intelligence (2024).
+
+3. Reference corpora (not included; see docs/data_provenance.md)
+   - Sv: GEO GSE114002, Sample, P. J. et al. Nature Biotechnology (2019).
+   - Pr: UTR-LM pretraining sequences (Ensembl five species + Cao et al.).
+
+4. The clean-room reimplementation in src/utrinsight_clean/ is our own work.
+   It was written from the published architecture description and reproduces the
+   original predictions at R ~ 1.00; it contains no code from the UTR-Insight
+   repository.  Weight-name mappings used to load the published checkpoint are
+   in src/utrinsight_clean/configs/.

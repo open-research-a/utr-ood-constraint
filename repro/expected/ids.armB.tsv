@@ -1,0 +1,57 @@
+id	location	decimals	description
+s31_base_pr_p95_exceed_min	3.1	0	Base, final generation: % exceeding Pr KNN p95, minimum over seeds 42-44
+s31_base_pr_p95_exceed_max	3.1	0	Same, maximum over seeds
+s31_base_pr_p95_exceed_median	3.1	1	Same, median over seeds
+s31_base_pr_p90_exceed_seed42	3.1	1	Base seed 42, final generation: % exceeding Pr KNN p90
+s31_base_pr_p99_exceed_seed42	3.1	1	Base seed 42, final generation: % exceeding Pr KNN p99
+s31_base_pr_knn_median_fold_gen1_to_last	3.1	1	Base seed 42: median Pr KNN distance, generation 1000 / generation 1
+s31_base_pppl_within_p90_pr_all_gen	3.1	0	Base seed 42, all generations: % with PPPL <= Pr PPPL p90
+s31_base_pppl_within_p90_sv_all_gen	3.1	0	Base seed 42, all generations: % with PPPL <= Sv PPPL p90
+s32_knnpr_mrl_median_min	3.2	1	KNN-Pr p95, final generation: median predicted MRL, minimum over seeds
+s32_knnpr_mrl_median_max	3.2	1	Same, maximum over seeds
+s32_knnpr_mrl_median_halfrange_pct	3.2	1	"Same, (max - min) / 2 / mean over seeds, in % (""variation +-1.5%"")"
+s32_base_inside_pr_p95_median	3.2	1	Base, final generation: % inside the Pr KNN p95 threshold, median over seeds 42-44
+s32_base_inside_pr_p95_min	3.2	1	Same, minimum over seeds
+s32_base_inside_pr_p95_max	3.2	1	Same, maximum over seeds
+s32_knnpr_inside_pr_p95_min	3.2	1	KNN-Pr p95, final generation: % inside the Pr KNN p95 threshold, minimum over seeds
+s32_base_inside_sv_p95_median	3.2	1	Base, final generation: % inside the Sv KNN p95 threshold, median over seeds 42-44
+s32_base_inside_sv_p95_min	3.2	1	Same, minimum over seeds
+s32_base_inside_sv_p95_max	3.2	1	Same, maximum over seeds
+s32_knnsv_inside_sv_p95_min	3.2	1	KNN-Sv p95, final generation: % inside the Sv KNN p95 threshold, minimum over seeds
+s34_outex_mrl_below_tau	3.4	0	OutEx seed 42, final generation: % with predicted MRL < 8.28
+s34_outex_pr_knn_median	3.4	4	OutEx seed 42, final generation: median Pr KNN distance
+s34_knnpr_pr_knn_median	3.4	4	KNN-Pr p95 seed 42, final generation: median Pr KNN distance
+s34_knnsv_pr_knn_median	3.4	4	KNN-Sv p95 seed 42, final generation: median Pr KNN distance
+s36_sim_mrl_median	3.6	2	Sim 0.80 seed 42, final generation: median predicted MRL
+s36_mosim_pr_p95_exceed	3.6	0	"MO-Sim seed 42, final generation: % exceeding Pr KNN p95 (""OOD rate"")"
+s36_mosim_identity_1	3.6	1	MO-Sim seed 42, final generation: % with similarity = 1.0
+tab_base_mrl	tab:threshold	2	Base - seed 42, final generation: median predicted MRL
+tab_base_pr_knn	tab:threshold	4	Base - seed 42, final generation: median Pr KNN distance
+tab_base_sv_knn	tab:threshold	4	Base - seed 42, final generation: median Sv KNN distance
+tab_knnpr_p90_mrl	tab:threshold	2	KNN-Pr p90 seed 42, final generation: median predicted MRL
+tab_knnpr_p90_pr_knn	tab:threshold	4	KNN-Pr p90 seed 42, final generation: median Pr KNN distance
+tab_knnpr_p90_sv_knn	tab:threshold	4	KNN-Pr p90 seed 42, final generation: median Sv KNN distance
+tab_knnpr_p95_mrl	tab:threshold	2	KNN-Pr p95 seed 42, final generation: median predicted MRL
+tab_knnpr_p95_pr_knn	tab:threshold	4	KNN-Pr p95 seed 42, final generation: median Pr KNN distance
+tab_knnpr_p95_sv_knn	tab:threshold	4	KNN-Pr p95 seed 42, final generation: median Sv KNN distance
+tab_knnpr_p99_mrl	tab:threshold	2	KNN-Pr p99 seed 42, final generation: median predicted MRL
+tab_knnpr_p99_pr_knn	tab:threshold	4	KNN-Pr p99 seed 42, final generation: median Pr KNN distance
+tab_knnpr_p99_sv_knn	tab:threshold	4	KNN-Pr p99 seed 42, final generation: median Sv KNN distance
+tab_knnsv_p90_mrl	tab:threshold	2	KNN-Sv p90 seed 42, final generation: median predicted MRL
+tab_knnsv_p90_pr_knn	tab:threshold	4	KNN-Sv p90 seed 42, final generation: median Pr KNN distance
+tab_knnsv_p90_sv_knn	tab:threshold	4	KNN-Sv p90 seed 42, final generation: median Sv KNN distance
+tab_knnsv_p95_mrl	tab:threshold	2	KNN-Sv p95 seed 42, final generation: median predicted MRL
+tab_knnsv_p95_pr_knn	tab:threshold	4	KNN-Sv p95 seed 42, final generation: median Pr KNN distance
+tab_knnsv_p95_sv_knn	tab:threshold	4	KNN-Sv p95 seed 42, final generation: median Sv KNN distance
+tab_knnsv_p99_mrl	tab:threshold	2	KNN-Sv p99 seed 42, final generation: median predicted MRL
+tab_knnsv_p99_pr_knn	tab:threshold	4	KNN-Sv p99 seed 42, final generation: median Pr KNN distance
+tab_knnsv_p99_sv_knn	tab:threshold	4	KNN-Sv p99 seed 42, final generation: median Sv KNN distance
+tab_sim_0.70_mrl	tab:threshold	2	Sim 0.70 seed 42, final generation: median predicted MRL
+tab_sim_0.70_pr_knn	tab:threshold	4	Sim 0.70 seed 42, final generation: median Pr KNN distance
+tab_sim_0.70_sv_knn	tab:threshold	4	Sim 0.70 seed 42, final generation: median Sv KNN distance
+tab_sim_0.80_mrl	tab:threshold	2	Sim 0.80 seed 42, final generation: median predicted MRL
+tab_sim_0.80_pr_knn	tab:threshold	4	Sim 0.80 seed 42, final generation: median Pr KNN distance
+tab_sim_0.80_sv_knn	tab:threshold	4	Sim 0.80 seed 42, final generation: median Sv KNN distance
+tab_sim_0.90_mrl	tab:threshold	2	Sim 0.90 seed 42, final generation: median predicted MRL
+tab_sim_0.90_pr_knn	tab:threshold	4	Sim 0.90 seed 42, final generation: median Pr KNN distance
+tab_sim_0.90_sv_knn	tab:threshold	4	Sim 0.90 seed 42, final generation: median Sv KNN distance

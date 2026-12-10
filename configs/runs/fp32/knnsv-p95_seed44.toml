@@ -1,0 +1,67 @@
+# Published condition, re-run and re-scored with the clean-room encoder at
+# fp32.  Identical to the config of the original run except [io].
+#
+###############################################################################
+# 1obj + OOD kNN constraint (utrinsight_supervised_train, p95), seed=44
+###############################################################################
+
+[constraints]
+utr_length = 66
+fixed_suffix = "GCCACC"
+
+[[fixed_motifs]]
+start = 30
+motif = "CAGGT"
+
+forbidden_motifs = ["AUG"]
+gc_min = 0.30
+gc_max = 0.70
+max_homopolymer_run = 5
+
+[objectives]
+maximize_translation_score = true
+maximize_similarity = false
+maximize_accessibility = false
+maximize_structure_looseness = false
+
+local_window_size = 20
+accessibility_window_size = 20
+cds_seq = "atgaaggtgctgtccctgctgtatctgctgaccgccatccccggcatcct"
+rnaplfold_window = 120
+rnaplfold_max_span = 120
+rnaplfold_max_unpaired = 30
+accessibility_window_up = 15
+accessibility_window_down = 15
+
+[optimization]
+population_size = 256
+n_generations = 1000
+seed = 44
+crossover_prob = 0.9
+mutation_prob_per_base = 0.03
+archive_start_generation = 0
+archive_collect_every = 1
+deduplication = true
+crossover_mode = "adaptive"
+mutation_adaptive = true
+mutation_base_rate = 0.05
+
+[similarity]
+reference_seq = "CUUUUUCGCAACGGGUUUGCCGUCAGAACGCAGGUGUUGUGAAAACCAAGCUUGCUUACCGCCACC"
+mode = "max_identity"
+target_band_min = 0.99
+target_band_max = 0.999
+
+[io]
+# The output path matches this config's file name.
+output_dir = "runs/fp32"
+run_name = "knnsv-p95_seed44"
+add_timestamp = false
+log_file = "optimization.log"
+debug = false
+
+[ood_constraint]
+enabled = true
+ood_config_path = "configs/ood.toml"
+reference_dataset_label = "utrinsight_supervised_train"
+threshold_percentile = "p95"

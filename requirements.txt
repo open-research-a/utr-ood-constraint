@@ -1,0 +1,10 @@
+# Loose pins: enough to regenerate the figures and the manuscript values from
+# the frozen archives in repro/data/ (no GPU, no checkpoint, no download).
+#
+# For the numbers to come out bit-for-bit as reported -- and for anything that
+# touches the evaluator (OOD re-scoring, GA re-runs) -- use environment.yml,
+# which pins the environment they were produced in.
+numpy>=1.22,<2
+pandas>=1.4
+matplotlib>=3.5
+scipy>=1.8
